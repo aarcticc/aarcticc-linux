@@ -13,7 +13,6 @@ qbittorrent
 tor_browser
 collision
 gnome_tweaks
-libre_office
 raspberry_pi_imager
 text_pieces
 gnome_extension_manager
