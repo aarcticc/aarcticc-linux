@@ -1,4 +1,4 @@
-This is some documentation for how to setup GNU/Linux Fedora how I use at the moment
+This is some documentation for I use GNU/Linux Fedora at the moment.
 
 ## Neovim:
 
