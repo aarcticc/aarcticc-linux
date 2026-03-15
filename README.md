@@ -79,4 +79,4 @@ require("plugins")
 Save ```plugins.lua``` (:wq). <br>
 
 Open Neovim and run:
-  ```:PackerInstall```
+  ```:PackerSync```
