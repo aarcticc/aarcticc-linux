@@ -1,82 +1,62 @@
-This is some documentation for my GNU/Linux Fedora at the moment.
+# aarcticc's dotfiles & configs
 
-## Neovim:
+This is a collection of dotfiles and configs I personally use(d) and view as usefull. If you want to know, on which operating system or distribution the dotfile/config is proven to work, look at the top of the associated install chapter.
 
-### 1. Ensure Prerequisites
-  Install Neovim (≥0.5) and Git.
-  
-  
-#### Create the required directory structure:
-  ```zsh
-  mkdir -p ~/.config/nvim/lua
-  ```
+### This repository contails dotfiles/configs for:
 
-### 2. Create plugins.lua
-   
-#### Open the file with Neovim:
-  ```zsh
-  nvim ~/.config/nvim/lua/plugins.lua
-  ```
+- [Zsh](#zsh)
+- [neovim](#neovim)
+- (XFCE in the Future)
 
-#### Paste the following configuration:
-  ```lua
-    -- Automatically install packer
-    local fn = vim.fn
-    local install_path = fn.stdpath("data") .. "/site/pack/packer/start/packer.nvim"
+## Installation
 
-    if fn.empty(fn.glob(install_path)) > 0 then
-      fn.system({ "git", "clone", "--depth", "1", "https://github.com/wbthomason/packer.nvim", install_path })
-      print("Installing packer. Close and reopen Neovim...")
-      vim.cmd([[packadd packer.nvim]])
-    end
+Most themes are included in this repository aswell, to have them in one place.
 
-    -- Auto-reload on changes
-    vim.cmd([[
-      augroup packer_user_config
-        autocmd!
-        autocmd BufWritePost plugins.lua source <afile> | PackerSync
-      augroup end
-    ]])
+>[!NOTE]
+>Below are the corresponding install guides, before just blindly pasting commands, make shure to always update your system and at least have some understanding of what you are doing or paste into your terminal.
 
-    -- Initialize packer
-    local status_ok, packer = pcall(require, "packer")
-    if not status_ok then
-      return
-    end
+>[!CAUTION]
+>**I do not** advise to enter commands you don't roughly understand or are uncertain if it damages your system! 
 
-    packer.init({
-      display = {
-        open_fn = function()
-          return require("packer.util").float({ border = "rounded" })
-        end,
-      },
-    })
+## Dependencies
 
-    -- Start plugin setup
-    return packer.startup(function(use)
-      use("wbthomason/packer.nvim") -- Manage packer itself
+- fun and nerves
+- A nerd font, from [nerfonts.com](https://www.nerdfonts.com/font-downloads)
+  - Personally recommend [JetBrainsMono Nerd Font](https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/JetBrainsMono.zip) 
+- [Wget](https://www.gnu.org/software/wget/) or [curl](https://curl.se/) if you prefer
+- [git](https://git-scm.com/)
+- [Vim](https://www.vim.org/)/[neoVim](https://neovim.io/) or any other editor
+- a [brain](https://en.wikipedia.org/wiki/Brain) to think and understand what you do
 
-      -- Add your plugins here
-      -- use("nvim-tree/nvim-web-devicons")
-      -- use("nvim-lualine/lualine.nvim")
 
-      -- Auto-sync after install
-      if packer_bootstrap then
-        require("packer").sync()
-      end
-    end)
-```
+## Zsh
 
-### 3. Update init.lua
-   
-#### Ensure your ```~/.config/nvim/init.lua``` includes:
+### Kali-Like Theme
 
-```zsh
-require("plugins")
-```
+Kali-Like is a [oh-my-zhs](https://ohmyz.sh/) theme, resembling the PS1 promt of the Kali Linux terminal. 
+The full documentaion is on [clamy45's repo](https://github.com/clamy54/kali-like-zsh-theme) or in the [kali-like-zsh-theme folder](kali-like-zsh-theme/README.md). 
 
-### 4. Install Plugins
-Save ```plugins.lua``` (:wq). <br>
+#### When installing you can use two variants:
 
-Open Neovim and run:
-  ```:PackerSync```
+- #### Download it from clamy45: 
+
+  - ```wget -O ~/.oh-my-zsh/themes/kali-like.zsh-theme https://raw.githubusercontent.com/clamy54/kali-like-zsh-theme/master/kali-like.zsh-theme```
+
+- #### Download it from this repository:
+
+  - ```wget -O ~/.oh-my-zsh/themes/kali-like.zsh-theme https://raw.githubusercontent.com/aarcticc/configs/master/kali-like-zsh-theme/kali-like.zsh-theme``` 
+
+#### To apply the theme for Zsh:
+
+1. ``` vim ~/.zshrc```
+
+2. Set ```ZSH_THEME="current_theme"``` to ```ZSH_THEME="kali-like"```
+   - usually at the beginning of the ```.zshrc``` file 
+
+3. Exit vim by typing ```:wq``` on your keyboard and press return or enter
+
+Aside from the [FiraCode Nerd Font](https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/FiraCode.zip), shown in the documention the theme also works with the [JetBrainsMono Nerd Font](https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/JetBrainsMono.zip).
+
+## neovim
+
+### soon
